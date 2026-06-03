@@ -1,0 +1,121 @@
+/* --------------------
+        全体
+-------------------- */
+
+:root {
+  --theme-color: #00a0a0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* --------------------
+      コンテンツ領域
+-------------------- */
+
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #333;
+  min-height: 100vh;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* --------------------
+        見出し
+-------------------- */
+
+h1, h2, h3 {
+  color: var(--theme-color);
+  border-bottom: dashed 0.1em var(--theme-color);
+  padding-bottom: 5px;
+}
+
+/* --------------------
+        リンク
+-------------------- */
+
+a {
+  color: var(--theme-color);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* --------------------
+        リスト
+-------------------- */
+
+ul {
+  list-style: none;
+  padding-left: 20px;
+}
+li {
+  margin-bottom: 5px;
+}
+li:before {
+  content: "★";
+  color: var(--theme-color);
+  margin-right: 8px;
+}
+
+/* --------------------
+        動画埋め込み
+-------------------- */
+
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+}
+.video-container .yt-facade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.yt-facade {
+  cursor: pointer;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.yt-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+.yt-facade:hover img {
+  opacity: 1;
+}
+.yt-play-btn {
+  position: absolute;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 68px;
+  height: 48px;
+  padding: 0;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+  transition: transform 0.15s;
+}
+.yt-facade:hover .yt-play-btn {
+  transform: scale(1.1);
+}
